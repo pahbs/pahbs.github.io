@@ -1,4 +1,5 @@
-{{/* Count visits with GoatCounter (https://pahbs.goatcounter.com). Skipped on local `hugo server` previews. */}}
-{{ if hugo.IsProduction }}
+{{/* Count visits with GoatCounter (https://pahbs.goatcounter.com). Skipped on local `hugo server` previews and on the
+   404 page (GitHub Pages serves it for every missing path on pahbs.github.io and its project sites). */}}
+{{ if and hugo.IsProduction (ne .Kind "404") }}
 <script data-goatcounter="https://pahbs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 {{ end }}
